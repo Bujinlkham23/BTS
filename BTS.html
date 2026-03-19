@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BTS CONCERT EVENT - Halsuidda YDC</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --netflix-red: #e50914;
+            --accent: #ff2b2b;
+            --glass: rgba(255, 255, 255, 0.1);
+        }
+        
+        body {
+            margin: 0;
+            font-family: 'Poppins', sans-serif;
+            background-color: #000;
+            color: white;
+            scroll-behavior: smooth;
+        }
+
+        /* Header */
+        header { 
+            text-align: center; 
+            padding: 40px 20px; 
+            background: linear-gradient(to bottom, rgba(229, 9, 20, 0.2), transparent);
+        }
+        header h1 { 
+            color: var(--netflix-red); 
+            font-size: clamp(32px, 8vw, 64px); 
+            margin: 0; 
+            letter-spacing: 4px;
+            font-weight: 700;
+        }
+
+        /* Hero Section */
+        .hero { 
+            position: relative; /* Төлбөрийн хэсгийг давхарлахад ашиглана */
+            width: 100%; 
+            height: 80vh; 
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .hero-bg { 
+            position: absolute;
+            width: 100%; 
+            height: 100%; 
+            object-fit: cover; 
+            filter: brightness(0.4) contrast(1.1); 
+        }
+        .hero-text { 
+            position: relative; 
+            z-index: 2; 
+            text-align: center; 
+            padding: 20px;
+        }
+        .hero-text h2 { font-size: clamp(24px, 5vw, 48px); margin-bottom: 20px; text-shadow: 0 5px 15px rgba(0,0,0,0.8); }
+
+        /* Countdown */
+        .clock-container { display: flex; gap: 10px; justify-content: center; margin-bottom: 30px; }
+        .flip-card { 
+            background: var(--glass); 
+            backdrop-filter: blur(10px);
+            width: 75px; 
+            height: 95px; 
+            border-radius: 12px; 
+            display: flex; 
+            flex-direction: column; 
+            justify-content: center; 
+            align-items: center;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 8px 32px rgba(0,0,0,0.3);
+        }
+        .flip-card span { font-size: 34px; font-weight: 700; color: #fff; }
+        .flip-card small { font-size: 10px; text-transform: uppercase; color: #aaa; letter-spacing: 1px; }
+
+        /* Experience Section */
+        .section { padding: 80px 20px; max-width: 1200px; margin: 0 auto; text-align: center; }
+        .details-wrapper { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); 
+            gap: 30px; 
+        }
+        .details { 
+            background: #111; 
+            padding: 20px; 
+            border-radius: 20px; 
+            border-bottom: 4px solid var(--netflix-red);
+            transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .details:hover { transform: translateY(-10px); background: #181818; box-shadow: 0 10px 30px rgba(229, 9, 20, 0.2); }
+        .details p { font-size: 20px; margin: 15px 0; text-align: left; padding-left: 15%; }
+
+        /* About Section */
+        .about { 
+            background: linear-gradient(180deg, #000 0%, #300305 100%);
+            padding: 100px 20px; 
+        }
+        .about-container { 
+            display: flex; 
+            align-items: center; 
+            flex-wrap: wrap;
+            gap: 50px; 
+            max-width: 1100px; 
+            margin: 0 auto; 
+        }
+        .about-text { flex: 1; min-width: 300px; text-align: left; }
+        .about-image { flex: 1; min-width: 300px; }
+        .about-image img { 
+            width: 100%; 
+            border-radius: 20px; 
+            box-shadow: 0 20px 50px rgba(0,0,0,0.8); 
+            filter: grayscale(20%);
+        }
+
+        /* Registration & Tickets */
+        #register { background: #080808; padding-bottom: 100px; }
+        .ticket-buttons { display: flex; gap: 15px; justify-content: center; margin: 30px 0; flex-wrap: wrap; }
+        .ticket-btn { 
+            padding: 18px 35px; 
+            border-radius: 12px; 
+            background: #1a1a1a; 
+            cursor: pointer; 
+            border: 2px solid transparent;
+            transition: 0.3s;
+            color: #888;
+        }
+        .ticket-btn.active { border-color: var(--netflix-red); background: var(--netflix-red); color: white; font-weight: bold; transform: scale(1.05); }
+        
+        input { 
+            padding: 18px; 
+            width: 100%; 
+            max-width: 350px; 
+            border-radius: 12px; 
+            border: 1px solid #333; 
+            background: #111; 
+            color: white; 
+            margin-bottom: 25px;
+            font-size: 16px;
+            outline: none;
+        }
+        input:focus { border-color: var(--netflix-red); }
+
+        .cta-button { 
+            padding: 18px 50px; 
+            background: var(--netflix-red); 
+            border: none; 
+            color: white; 
+            font-weight: bold; 
+            border-radius: 50px; 
+            cursor: pointer; 
+            transition: 0.3s;
+            text-transform: uppercase;
+            font-size: 16px;
+            letter-spacing: 1px;
+        }
+        .cta-button:hover { transform: scale(1.05); box-shadow: 0 0 30px rgba(229, 9, 20, 0.6); }
+
+        /* Payment Result Box */
+        #ticketResult {
+            display: none; /* Эхлээд нууц байна */
+            position: absolute; /* Countdown-ий дээр давхарлана */
+            top: 50%; /* Countdown-ий төвд байрлуулна */
+            left: 50%; /* Countdown-ий төвд байрлуулна */
+            transform: translate(-50%, -50%); /* Төв рүү шилжүүлнэ */
+            width: 90%; /* Өргөнийг тохируулна */
+            max-width: 500px; /* Хамгийн их өргөнийг тохируулна */
+            padding: 30px;
+            border: 2px solid var(--netflix-red);
+            border-radius: 25px;
+            background: rgba(20, 20, 20, 0.9); /* Арын фонт нь тунгалаг байна */
+            backdrop-filter: blur(15px); /* Арын фонтыг бүрзгэр болгоно */
+            box-shadow: 0 0 40px rgba(229, 9, 20, 0.6); /* Сүүдэр нэмнэ */
+            z-index: 10; /* Countdown-ий дээр байрлуулна */
+            animation: fadeIn 0.5s ease-out; /* Анимейшн нэмнэ */
+        }
+        @keyframes fadeIn { from { opacity: 0; transform: translate(-50%, calc(-50% + 20px)); } to { opacity: 1; transform: translate(-50%, -50%); } }
+
+        .socialpay-btn {
+            display: block;
+            background: #00c2ff;
+            color: white;
+            padding: 18px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 17px;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+        .socialpay-btn:hover { background: #009ecc; transform: translateY(-3px); }
+
+        .footer { padding: 60px; text-align: center; color: #444; font-size: 14px; background: #000; border-top: 1px solid #111; }
+
+    </style>
+</head>
+<body>
+
+<header>
+    <h1>BTS CONCERT EVENT</h1>
+    <H2>BTS returns to the stage March 21 with a global livestream</H2>
+    <p style="letter-spacing: 2px; color: #aaa;">Halsuidda Youth Development Center</p>
+</header>
+
+<div class="hero">
+    <img src="BTS.jpg" class="hero-bg" alt="Party Background">
+    <div class="hero-text">
+        <h2>BTS THE COMEBACK LIVE | ARIRANG IS 
+            LIVE IN...</h2>
+        <div class="clock-container" id="countdown">
+            <div class="flip-card"><span id="days">00</span><small>Days</small></div>
+            <div class="flip-card"><span id="hours">00</span><small>Hrs</small></div>
+            <div class="flip-card"><span id="minutes">00</span><small>Min</small></div>
+            <div class="flip-card"><span id="seconds">00</span><small>Sec</small></div>
+        </div>
+        <button class="cta-button" onclick="document.getElementById('register').scrollIntoView({behavior:'smooth'})">Одоо Бүртгүүлэх</button>
+    </div>
+</div>
+
+<div class="section">
+    <div class="details-wrapper">
+        <div class="details">
+            <h2 style="color:var(--netflix-red)">Үйл ажиллагаа</h2>
+            <p>🍔 Mini Buffet</p>
+            <p>📸 Photo Booth</p>
+            <p>🎈 Fun Quizzes</p>
+            <p>✨ Stickers</p>
+        </div>
+        <div class="details">
+            <h2 style="color:var(--netflix-red)">Хэзээ / Хаана</h2>
+            <p>📅 2026.03.21</p>
+            <p>⏰ 19:00 цагт</p>
+            <p>🔞 18+ Насны хязгаар</p>
+            <p>📍 Halsuidda Center</p>
+        </div>
+    </div>
+</div>
+
+<div class="section about">
+    <div class="about-container">
+        <div class="about-text">
+            <h2>Бидний тухай</h2>
+            <p>
+Залуучуудыг олон нийтийн үйл ажиллагаанд хамруулах нь нийгмийн харилцаа холбоог бэхжүүлж, харьяалагдах мэдрэмжийг төрүүлдэг. Зохион байгуулалттай арга хэмжээ, сайн дурын ажлаар дамжуулан асуудлуудыг шийдэж, хүрээлэн буй орчинд идэвхтэй хувь нэмэр оруулах боломжийг үүсгэдэг билээ. Энэ удаагийн event ээ BTS-ийн тоглолтыг үзэж сонирхол нэгтэй залуучуудтай танилцан нэгэн үдшийг мартагдашгүй өнгөрүүлцгээе.</p>
+        </div>
+        <div class="about-image">
+            <img src="YDC (1).jpg" alt="About Image">
+        </div>
+    </div>
+</div>
+
+<div class="section" id="register">
+    <h2>🎟 ТАСАЛБАР ЗАХИАЛАХ</h2>
+    <div class="ticket-buttons">
+        <div class="ticket-btn active" id="btn1" onclick="selectTicket(10000, 'Single', 'btn1')">Single - 10,000₮</div>
+        <div class="ticket-btn" id="btn2" onclick="selectTicket(15000, 'Double', 'btn2')">Double - 15,000₮</div>
+        <div class="ticket-btn" id="btn3" onclick="selectTicket(20000, 'Triple', 'btn3')">Triple - 20,000₮</div>
+    </div>
+    
+    <div style="margin-top:20px;">
+        <input type="text" id="userName" placeholder="Таны нэр">
+        <h3 id="displayPrice" style="margin-bottom: 25px;">Үнэ: 10,000₮</h3>
+        <button class="cta-button" onclick="handlePayment()">Төлбөр төлөх</button>
+    </div>
+    
+    <div id="ticketResult">
+        <div id="paymentContent"></div>
+    </div>
+</div>
+
+<div class="footer">
+    <p>© 2026 Halsuidda YDC | Powered by Army Spirit</p>
+</div>
+
+<script>
+    // Countdown Timer
+    const eventDate = new Date("March 21, 2026 19:00:00").getTime();
+
+    const timer = setInterval(function() {
+        const now = new Date().getTime();
+        const distance = eventDate - now;
+
+        const d = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const h = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const m = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const s = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("days").innerText = d < 10 ? "0"+d : d;
+        document.getElementById("hours").innerText = h < 10 ? "0"+h : h;
+        document.getElementById("minutes").innerText = m < 10 ? "0"+m : m;
+        document.getElementById("seconds").innerText = s < 10 ? "0"+s : s;
+
+        if (distance < 0) {
+            clearInterval(timer);
+            document.getElementById("countdown").innerHTML = "PARTY STARTED!";
+        }
+    }, 1000);
+
+    // Ticket Logic
+    let currentPrice = 10000;
+    let currentType = 'Single';
+
+    function selectTicket(price, type, btnId) {
+        currentPrice = price;
+        currentType = type;
+        document.getElementById("displayPrice").innerText = "Үнэ: " + price.toLocaleString() + "₮";
+        document.querySelectorAll('.ticket-btn').forEach(btn => btn.classList.remove('active'));
+        document.getElementById(btnId).classList.add('active');
+    }
+
+    function handlePayment() {
+        const name = document.getElementById("userName").value.trim();
+        if(!name) {
+            alert("Та нэрээ оруулна уу!");
+            return;
+        }
+
+        const resultBox = document.getElementById("ticketResult");
+        const content = document.getElementById("paymentContent");
+        
+        const accountNo = "810015003635112430";
+        const description = `BTS_${name}`.replace(/\s+/g, '_');
+        
+        // SocialPay Deep Link
+        const socialPayLink = `socialpay://pay?amount=${currentPrice}&description=${description}&account=${accountNo}`;
+
+        // Төлбөрийн хэсгийг харуулах
+        resultBox.style.display = "block";
+        
+        content.innerHTML = `
+            <h2 style="color: #fff; margin-bottom: 20px; font-size: 22px;">💳 Төлбөр Баталгаажуулах</h2>
+            
+            <div style="text-align: left; background: rgba(255,255,255,0.05); padding: 20px; border-radius: 15px; margin-bottom: 20px; border: 1px solid #333;">
+                <p style="margin: 8px 0; font-size: 14px; color: #aaa;">Хүлээн авах банк: <span style="color:#fff;">Golomt Bank</span></p>
+                <p style="margin: 8px 0; font-size: 14px; color: #aaa;">Дансны дугаар: <span style="color:#00c2ff; font-weight:bold; font-size:16px;">${accountNo}</span></p>
+                <p style="margin: 8px 0; font-size: 14px; color: #aaa;">Гүйлгээний утга: <span style="color:#ffde00; font-weight:bold;">${description}</span></p>
+                <p style="margin: 15px 0 5px 0; font-size: 14px; color: #aaa;">Төлөх нийт дүн:</p>
+                <p style="font-size: 28px; color: var(--netflix-red); font-weight: bold; margin: 0;">${currentPrice.toLocaleString()}₮</p>
+            </div>
+
+            <div style="display: grid; gap: 12px;">
+                <a href="${socialPayLink}" class="socialpay-btn">
+                    📱 SocialPay-ээр шууд төлөх
+                </a>
+
+                <div style="border: 1px dashed #444; padding: 15px; border-radius: 12px; background: rgba(255,255,255,0.02);">
+                    <p style="font-size: 13px; color: #888; margin-bottom: 8px;">Бусад банкны апп (Khan, State г.м) ашиглах бол:</p>
+                    <p style="font-size: 14px; line-height: 1.5;">Дээрх <b>Данс</b> болон <b>Утгыг</b> хуулж бичээд шилжүүлэг хийнэ үү.</p>
+                </div>
+            </div>
+
+            <p style="margin-top: 25px; font-size: 12px; color: #555; line-height: 1.4;">
+                * Төлбөр шилжүүлсний дараа бид таны бүртгэлийг системд баталгаажуулж холбогдох болно. Түр хүлээнэ үү.
+            </p>
+        `;
+        
+        resultBox.scrollIntoView({ behavior: 'smooth' });
+    }
+</script>
+
+</body>
+</html>
